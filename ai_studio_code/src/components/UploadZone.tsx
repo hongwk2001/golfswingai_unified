@@ -12,7 +12,7 @@ export default function UploadZone({ onFileSelect }: UploadZoneProps) {
   const [fileType, setFileType] = useState<'image' | 'video' | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Initialize usage from localStorage
+  // Initialize free daily usage from localStorage
   const getUsage = () => {
     const today = new Date().toDateString();
     try {
@@ -29,17 +29,36 @@ export default function UploadZone({ onFileSelect }: UploadZoneProps) {
     return 0;
   };
 
+  // Initialize paid/purchased extra scans credit
+  const getPaidCredits = () => {
+    try {
+      const credits = localStorage.getItem("swingpro_paid_credits");
+      return credits ? parseInt(credits, 10) : 0;
+    } catch (e) {
+      return 0;
+    }
+  };
+
   const [usageCount, setUsageCount] = useState<number>(getUsage());
+  const [paidCredits, setPaidCredits] = useState<number>(getPaidCredits());
 
   const incrementLimit = () => {
-    const today = new Date().toDateString();
-    const nextCount = usageCount + 1;
-    localStorage.setItem("swingpro_usage", JSON.stringify({ date: today, count: nextCount }));
-    setUsageCount(nextCount);
+    if (usageCount < 2) {
+      const today = new Date().toDateString();
+      const nextCount = usageCount + 1;
+      localStorage.setItem("swingpro_usage", JSON.stringify({ date: today, count: nextCount }));
+      setUsageCount(nextCount);
+    } else if (paidCredits > 0) {
+      const nextCredits = paidCredits - 1;
+      localStorage.setItem("swingpro_paid_credits", nextCredits.toString());
+      setPaidCredits(nextCredits);
+    }
   };
 
   const handleFile = (file: File) => {
-    if (usageCount >= 2) return;
+    // Block only if both daily free scans are used AND there are no paid credits
+    if (usageCount >= 2 && paidCredits <= 0) return;
+
     if (file.type.startsWith("image/") || file.type.startsWith("video/")) {
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -56,7 +75,7 @@ export default function UploadZone({ onFileSelect }: UploadZoneProps) {
   const onDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragging(false);
-    if (usageCount >= 2) return;
+    if (usageCount >= 2 && paidCredits <= 0) return;
     if (e.dataTransfer.files?.[0]) {
       handleFile(e.dataTransfer.files[0]);
     }
@@ -68,17 +87,29 @@ export default function UploadZone({ onFileSelect }: UploadZoneProps) {
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
+  // Simulated payment flow to purchase 1 extra scan credit
+  const simulatePayment = () => {
+    const nextCredits = paidCredits + 1;
+    localStorage.setItem("swingpro_paid_credits", nextCredits.toString());
+    setPaidCredits(nextCredits);
+  };
+
   // Helper to clear limits for testing
   const resetUsageForTesting = (e: React.MouseEvent) => {
     e.stopPropagation();
     localStorage.removeItem("swingpro_usage");
+    localStorage.removeItem("swingpro_paid_credits");
     setUsageCount(0);
+    setPaidCredits(0);
   };
+
+  // Check if upload is enabled (either free scans left OR paid credits available)
+  const isUploadAllowed = usageCount < 2 || paidCredits > 0;
 
   return (
     <div className="w-full max-w-2xl mx-auto">
       <AnimatePresence mode="wait">
-        {usageCount >= 2 && !preview ? (
+        {!isUploadAllowed && !preview ? (
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -90,29 +121,39 @@ export default function UploadZone({ onFileSelect }: UploadZoneProps) {
             </div>
 
             <div>
-              <p className="text-xl sm:text-2xl font-bold text-white mb-2">Daily Limit Reached</p>
+              <p className="text-xl sm:text-2xl font-bold text-white mb-2">Daily Free Scans Used</p>
               <p className="text-slate-400 text-sm max-w-md mx-auto">
-                You have used your 2 free AI swing scans for today. 
-                Support developer server costs to get unlimited uploads, or check back tomorrow!
+                You have used your 2 free scans for today. You can purchase a single extra scan credit for just **$1.00** via PayPal, or check back tomorrow!
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 w-full max-w-sm mt-2">
+              {/* 
+                TODO: Once Stripe account is configured, replace this PayPal link 
+                with your Stripe Payment Link (e.g., https://buy.stripe.com/xxxxxx).
+              */}
               <a
-                href="https://buy.stripe.com/mock-premium-unlimited"
+                href="https://www.paypal.me/hongwk2001/1"
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 py-3 px-6 rounded-xl bg-brand-lime text-black font-bold hover:scale-[1.02] transition-transform duration-300 shadow-lg shadow-brand-lime/10 text-center"
+                className="flex-1 py-3 px-6 rounded-xl bg-brand-lime text-black font-bold hover:scale-[1.02] transition-transform duration-300 shadow-lg shadow-brand-lime/10 text-center text-xs"
               >
-                Go Unlimited ($4.99)
+                Pay $1.00 via PayPal
               </a>
               <button
-                onClick={resetUsageForTesting}
+                onClick={simulatePayment}
                 className="flex-1 py-3 px-6 rounded-xl bg-white/5 border border-white/10 text-white font-bold hover:bg-white/10 transition-colors text-center text-xs"
               >
-                Reset Limit (Test Mode)
+                Simulate $1.00 Payment
               </button>
             </div>
+            
+            <button
+              onClick={resetUsageForTesting}
+              className="text-[9px] uppercase tracking-widest font-bold text-slate-500 hover:text-white mt-2"
+            >
+              Reset Limit (Test Mode)
+            </button>
           </motion.div>
         ) : !preview ? (
           <motion.div
@@ -144,9 +185,15 @@ export default function UploadZone({ onFileSelect }: UploadZoneProps) {
             <div className="text-center">
               <p className="text-xl sm:text-2xl font-bold text-white mb-2">Initialize Analysis</p>
               <p className="text-slate-500 text-xs sm:text-sm">Drop MP4 video or high-res capture here</p>
-              <p className="text-brand-lime text-[10px] font-bold uppercase tracking-widest mt-2">
-                {2 - usageCount} of 2 daily free scans remaining
-              </p>
+              {paidCredits > 0 ? (
+                <p className="text-brand-lime text-[10px] font-bold uppercase tracking-widest mt-2 animate-pulse">
+                  Using Paid Scan Credit ({paidCredits} remaining)
+                </p>
+              ) : (
+                <p className="text-brand-lime text-[10px] font-bold uppercase tracking-widest mt-2">
+                  {2 - usageCount} of 2 daily free scans remaining
+                </p>
+              )}
             </div>
 
             <div className="flex flex-wrap justify-center gap-3 mt-4">

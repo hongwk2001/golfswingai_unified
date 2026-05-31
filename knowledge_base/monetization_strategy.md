@@ -1,19 +1,19 @@
 # Monetization Strategy & Traffic Funnel Guide
 
-This document acts as a high-level guide for converting our social media and app promotion work into revenue while balancing user value, virality, and API hosting costs.
+This document outlines the **Microtransaction Pay-Per-Scan** monetization strategy for SwingPro AI. It is designed to be user-friendly, non-restrictive, and sustainable for server costs.
 
-## 💰 1. The Freemium & Contribution Model (Recommended)
+## 💰 1. The Microtransaction Model (Recommended)
 
-To optimize user adoption and control API costs, we implement a **Hybrid Soft-Limit & Premium Lock** strategy.
+To avoid feeling greedy while covering GPU/LLM API costs, we implement a **2-Free-Daily + $1.00 Pay-Per-Scan** model.
 
-### Free Tier (Continuous Value)
-* **The Hook:** Users can upload golf swing videos for free to get an instant visual swing trace and basic swing path diagnostics.
-* **Daily Rate Limit:** To control Gemini API usage costs, users are restricted to **2 free analyses per day**. 
-* **Call to Action:** Include a persistent, friendly contribution prompt: *"This app runs on expensive AI server credits. If it helped your swing, support development with a small contribution ($3 - $10)."*
+### 🆓 Free Tier (Daily Allowance)
+* **Daily Scans:** Users get **2 free scans every day** to check their swing.
+* **Open Results:** Results are **never blurred or locked**. When a scan runs, the user receives 100% of their biomechanics report and drill suggestions for free.
 
-### Premium Tier (Deep-Dive Analysis)
-* **The Paywall:** Advanced analysis blocks (detailed biomechanics measurements like spine angle stability, head sway, hip rotation, and custom coaching drills) are locked.
-* **Payment Gate:** Lock detailed metrics behind a Stripe Payment Link/Contribution button: *"Unlock Premium Biomechanics Report & Custom YouTube Drills for $4.99"*.
+### 🪙 Paid Tier (Microtransactions)
+* **Pay-Per-Scan:** After using the 2 daily free scans, the upload zone transitions to a micro-payment mode instead of blocking the user.
+* **Pricing:** Users can run additional scans for just **$1.00 per scan**.
+* **Value Proposition:** This keeps the barrier to entry extremely low, allowing golfers to run additional scans during a heavy practice session without committing to a high monthly subscription.
 
 ---
 
