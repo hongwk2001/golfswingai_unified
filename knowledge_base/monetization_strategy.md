@@ -34,3 +34,20 @@ Reddit is our highest-converting source of traffic because users are actively se
 
 Ensure all YouTube, Instagram, and TikTok accounts have active bio links pointing to:
 `https://jigsawpuzzlehelper.com/golfswingai/`
+
+---
+
+## ⚙️ 4. Technical TODO: Payment Automation
+
+Currently, the payment flow uses a manual PayPal.Me link (`https://www.paypal.me/hongwk2001/1`). While this successfully processes payments to your PayPal account, the app relies on a manual user bypass button ("Simulate $1.00 Payment") to unlock the upload zone after payment.
+
+### Future Automation Scope:
+1. **Transition to Stripe Checkout**:
+   * Generate a **Stripe Payment Link** for a $1.00 USD one-time product in your Stripe dashboard.
+   * Enable Google Pay, Apple Pay, and Credit Cards in Stripe.
+2. **Setup Redirection URL**:
+   * Configure the Stripe Payment Link to redirect back to: `https://swingpro-ai-206752517500.us-west2.run.app/?payment=success`.
+3. **Automate React Frontend**:
+   * Modify the React App to detect the `?payment=success` URL parameter on load.
+   * If detected, automatically add a scan credit to `swingpro_paid_credits` in LocalStorage and clear the query parameters from the URL, providing a seamless checkout-to-upload experience.
+
