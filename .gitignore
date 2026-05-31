@@ -1,0 +1,29 @@
+# Dependency directories
+node_modules/
+
+# OS/Editor configurations
+.DS_Store
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local environment/credentials
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+dev_ftp_note.txt
+
+# Build and deployment outputs
+dist/
+app_build/
+build/
+coverage/
+
+# Log files
+*.log

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)https://swingpro-ai-206752517500.us-west2.run.app/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Google AI Studio App</title>
+    <!-- <script type="module" crossorigin="" src="results_files/index-ovLmQq3v.js.download"></script> -->
+    <link rel="stylesheet" crossorigin="" href="results_files/index-D4m6Zh9S.css">
+    <style>
+        .nav-bar {
+            background-color: #1a1a1c;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #c1ff72;
+        }
+
+        .nav-link.external {
+            background-color: #c1ff72;
+            color: #000000;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            font-weight: bold;
+        }
+
+        .nav-link.external:hover {
+            background-color: rgba(193, 255, 114, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load' , () => {
+    navigator.serviceWorker.register('./_service-worker.js')
+      .then(registration => {
+        console.log('Service Worker registered successfully with scope:', registration.scope);
+      })
+      .catch(error => {
+        console.error('Service Worker registration failed:', error);
+      });
+  });
+} else {
+  console.log('Service workers are not supported in this browser.');
+}
+</script>
+    <script src="results_files/_websocket-interceptor.js.download" defer=""></script></head>
+  <body>
+    <div id="root">
+        <div class="h-screen flex flex-col bg-bg-main overflow-hidden">
+        <header class="h-16 border-b border-white/10 px-8 flex items-center justify-between bg-bg-header shrink-0 z-50"><div class="flex items-center gap-3"><a href="index.html" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors mr-2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left"><path d="m15 18-6-6 6-6"/></svg></a><div class="w-8 h-8 bg-brand-lime rounded-full flex items-center justify-center shadow-lg shadow-brand-lime/10"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-target text-black w-5 h-5 stroke-[2.5]" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div><span class="text-xl font-bold tracking-tight text-white italic">SWING<span class="text-brand-lime italic">AI</span></span></div><div class="flex items-center gap-6"><nav class="hidden md:flex gap-6 text-sm font-medium text-slate-400"><a href="index.html" class="text-brand-lime">Analyze</a>
+        <a href="https://swingpro-ai-206752517500.us-west2.run.app/#" class="hover:text-white transition-colors">Library</a><a href="https://swingpro-ai-206752517500.us-west2.run.app/#" class="hover:text-white transition-colors">Progress</a></nav><div class="w-8 h-8 rounded-full border border-white/20 bg-slate-800"></div></div></header>
+
+    <script src="nav.js"></script>
+
+    <main class="flex-1 flex overflow-hidden"><aside class="w-72 border-r border-white/5 p-6 flex flex-col gap-6 bg-bg-sidebar overflow-y-auto hidden lg:flex"><h2 class="text-xs uppercase tracking-widest text-slate-500 font-bold">Swing Metrics</h2><div class="grid grid-cols-1 gap-4"><div class="bg-bg-card p-4 rounded-xl border border-white/5 shadow-sm"><p class="text-xs text-slate-500 mb-1">Swing Path</p><p class="text-2xl font-bold text-white tracking-tight">AI Tracking...</p></div><div class="bg-bg-card p-4 rounded-xl border border-white/5 shadow-sm"><p class="text-xs text-slate-500 mb-1">Impact Velocity</p><p class="text-2xl font-bold text-white italic">Captured</p></div><div class="bg-bg-card p-4 rounded-xl border border-white/10"><p class="text-xs font-bold text-brand-lime mb-1 uppercase tracking-tighter">Coach Intelligence</p><p class="text-xs text-slate-400 leading-relaxed">System is calculating precise joint angles and clubhead acceleration curves.</p></div></div></aside><section class="flex-1 flex flex-col relative bg-[#050505] p-6 lg:p-10 overflow-y-auto "><div class="w-full max-w-2xl mx-auto"><div class="relative rounded-2xl overflow-hidden bg-[#000] aspect-video border border-white/10 shadow-2xl flex items-center justify-center group" style="opacity: 1; transform: none;">
+        <video src="images/extracted_video.mp4" controls="" class="w-full h-full object-contain"></video>
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-40" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="10" x2="50" y2="90" stroke="#C1FF72" stroke-width="0.2" stroke-dasharray="2"></line><circle cx="50" cy="50" r="40" stroke="#C1FF72" stroke-width="0.1" fill="none"></circle></svg><button class="absolute top-6 right-6 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-red-500 transition-colors opacity-0 group-hover:opacity-100 shadow-xl"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x w-5 h-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button><div class="absolute top-6 left-6 flex flex-col gap-2"><span class="px-3 py-1 bg-brand-lime text-black text-[10px] font-bold uppercase tracking-widest rounded shadow-lg">Active Overlay</span></div></div></div><div class="w-full mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8 pb-32" style="opacity: 1; transform: none;"><div class="lg:col-span-2 space-y-8"><div class="bg-bg-sidebar border border-white/5 rounded-2xl p-10 prose prose-invert prose-emerald max-w-none shadow-2xl"><p class="text-slate-400 leading-relaxed mb-6" node="[object Object]">Hello! I'm your golf coach and biomechanics expert. Thank you for sharing your swing video. It’s great to see you out on the range working on your game. You have a solid foundation to build upon, and with a few technical adjustments, we can significantly improve your power and consistency.</p>
+<p class="text-slate-400 leading-relaxed mb-6" node="[object Object]">Here is a detailed breakdown of your swing:</p>
+<h3 class="text-brand-lime/90 font-bold mt-8 mb-4 text-lg" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">1. Setup &amp; Posture</strong></h3>
+<ul>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Observations:</strong> Your stance width is good, providing a stable base. Your spine angle is relatively upright, and your arms hang naturally.</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Biomechanics Note:</strong> At address, your shoulders appear very level. In a standard golf setup, the trailing shoulder (right shoulder for a right-handed golfer) should be slightly lower than the lead shoulder to accommodate the lower position of the right hand on the grip. This helps promote an upward strike with a driver or a proper descending blow with an iron.</li>
+</ul>
+<h3 class="text-brand-lime/90 font-bold mt-8 mb-4 text-lg" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">2. Backswing</strong></h3>
+<ul>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Rotation:</strong> Your backswing is currently quite short and "arms-dominant." You are reaching about 60% of a full shoulder turn. This limits the potential energy you can store for the downswing.</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Club Plane:</strong> The club stays on a decent plane, but because the turn is limited, the clubhead tends to get "shut" (pointing toward the sky) early in the takeaway.</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Weight Transfer:</strong> There is minimal weight shift to your trailing side. Improving this will help you generate more "ground force" power.</li>
+</ul>
+<h3 class="text-brand-lime/90 font-bold mt-8 mb-4 text-lg" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">3. Downswing &amp; Impact</strong></h3>
+<ul>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">The "Casting" Motion:</strong> You have a slight tendency to "cast" the club, meaning you release the angle between your lead arm and the club shaft too early in the downswing. This results in a loss of "lag" and power.</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Impact Position:</strong> At the moment of impact, your hands are almost directly over or slightly behind the ball. For a crisp iron shot, we want the hands to be slightly <em>ahead</em> of the ball at impact (forward shaft lean), which ensures a "ball-first, then turf" contact.</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Lead Side:</strong> You do a good job of starting to shift your weight toward the target as you begin the downswing.</li>
+</ul>
+<h3 class="text-brand-lime/90 font-bold mt-8 mb-4 text-lg" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">4. Follow-through</strong></h3>
+<ul>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Balance:</strong> Your balance is excellent! You finish with most of your weight on your lead foot and hold your finish well.</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Extension:</strong> Your arms collapse fairly quickly after impact. Working on "full extension"—reaching toward the target with both arms after the ball is gone—will help with both distance and direction.</li>
+</ul>
+<h3 class="text-brand-lime/90 font-bold mt-8 mb-4 text-lg" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">5. Key Metrics (Estimated)</strong></h3>
+<ul>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Shoulder Rotation:</strong> ~65 degrees (Target: 80-90 degrees)</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Hip Rotation:</strong> ~30 degrees (Target: 40-45 degrees)</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Tempo:</strong> 2.1:1 (A bit quick; a smoother transition will help with timing)</li>
+</ul>
+<hr>
+<h3 class="text-brand-lime/90 font-bold mt-8 mb-4 text-lg" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Good Points</strong></h3>
+<ul>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Stable Head Position:</strong> Your head stays very steady throughout the swing, which is vital for consistent contact.</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Balance:</strong> You have a very stable finish, indicating good core control.</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Hand-Eye Coordination:</strong> You make clean contact with the ball despite the "armsy" nature of the swing.</li>
+</ul>
+<h3 class="text-brand-lime/90 font-bold mt-8 mb-4 text-lg" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Areas for Improvement</strong></h3>
+<ul>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Increase Shoulder Turn:</strong> Focus on getting your lead shoulder under your chin during the backswing. This creates a "bigger arc" and more speed.</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Create and Hold Lag:</strong> Work on keeping the "L" shape between your lead arm and the club shaft longer during the downswing to prevent casting.</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Forward Shaft Lean at Impact:</strong> Practice drills that encourage your hands to lead the clubhead through the hitting zone.</li>
+</ul>
+<hr>
+<h3 class="text-brand-lime/90 font-bold mt-8 mb-4 text-lg" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">Recommended Drills &amp; Search Queries</strong></h3>
+<p class="text-slate-400 leading-relaxed mb-6" node="[object Object]">To help you implement these changes, I recommend searching for the following types of videos on YouTube:</p>
+<ol>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">"Drill for full shoulder turn in golf backswing"</strong> – Look for the "Crossed Arms Drill" to feel the proper torso rotation.</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">"How to stop casting the golf club and create lag"</strong> – This will help you maintain power and improve your impact position.</li>
+<li class="text-slate-400 leading-relaxed mb-3" node="[object Object]"><strong class="text-white font-bold" node="[object Object]">"Golf impact bag drill for forward shaft lean"</strong> – This is the best way to feel the correct hand position at the moment of truth.</li>
+</ol>
+<p class="text-slate-400 leading-relaxed mb-6" node="[object Object]">Keep up the great work! You have a very repeatable motion; we just need to unlock a bit more of your body's natural power. Happy practicing!</p></div></div><div class="space-y-6"><div class="bg-bg-sidebar border border-white/5 rounded-2xl p-8 sticky top-24"><h2 class="text-xs uppercase tracking-widest text-slate-500 font-bold mb-8">Drills for You</h2><div class="space-y-6"><a href="https://www.youtube.com/results?search_query=Drill%20for%20full%20shoulder%20turn%20in%20golf%20backswing" target="_blank" rel="noreferrer" class="flex gap-4 items-center group cursor-pointer"><div class="w-24 h-16 bg-bg-card rounded border border-white/5 relative flex-shrink-0 overflow-hidden"><div class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-colors"><div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center"><div class="w-0 h-0 border-t-[4px] border-t-transparent border-l-[6px] border-l-white border-b-[4px] border-b-transparent ml-0.5"></div></div></div></div><div class="flex-1"><h4 class="text-xs font-bold text-slate-300 leading-snug line-clamp-2 uppercase group-hover:text-brand-lime transition-colors">Drill for full shoulder turn in golf backswing</h4><p class="text-[10px] text-slate-500 mt-1 uppercase tracking-widest font-bold">YouTube • Pro Drill</p></div></a><a href="https://www.youtube.com/results?search_query=How%20to%20stop%20casting%20the%20golf%20club%20and%20create%20lag" target="_blank" rel="noreferrer" class="flex gap-4 items-center group cursor-pointer"><div class="w-24 h-16 bg-bg-card rounded border border-white/5 relative flex-shrink-0 overflow-hidden"><div class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-colors"><div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center"><div class="w-0 h-0 border-t-[4px] border-t-transparent border-l-[6px] border-l-white border-b-[4px] border-b-transparent ml-0.5"></div></div></div></div><div class="flex-1"><h4 class="text-xs font-bold text-slate-300 leading-snug line-clamp-2 uppercase group-hover:text-brand-lime transition-colors">How to stop casting the golf club and create lag</h4><p class="text-[10px] text-slate-500 mt-1 uppercase tracking-widest font-bold">YouTube • Pro Drill</p></div></a><a href="https://www.youtube.com/results?search_query=Golf%20impact%20bag%20drill%20for%20forward%20shaft%20lean" target="_blank" rel="noreferrer" class="flex gap-4 items-center group cursor-pointer"><div class="w-24 h-16 bg-bg-card rounded border border-white/5 relative flex-shrink-0 overflow-hidden"><div class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-colors"><div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center"><div class="w-0 h-0 border-t-[4px] border-t-transparent border-l-[6px] border-l-white border-b-[4px] border-b-transparent ml-0.5"></div></div></div></div><div class="flex-1"><h4 class="text-xs font-bold text-slate-300 leading-snug line-clamp-2 uppercase group-hover:text-brand-lime transition-colors">Golf impact bag drill for forward shaft lean</h4><p class="text-[10px] text-slate-500 mt-1 uppercase tracking-widest font-bold">YouTube • Pro Drill</p></div></a></div><div class="mt-10 p-5 rounded-xl border border-brand-lime/20 bg-brand-lime/5 flex items-center gap-4"><div class="flex-1"><p class="text-[10px] uppercase font-bold text-brand-lime mb-1">Growth Plan</p><p class="text-xs text-white leading-tight">Implement the 'shallow' drill during mid-session practice.</p></div><div class="w-8 h-8 rounded-lg bg-brand-lime/20 border border-brand-lime/30 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right w-4 h-4 text-brand-lime" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></div></div></div></div></section></main><footer class="h-12 bg-bg-sidebar border-t border-white/5 px-8 flex items-center justify-between shrink-0"><div class="flex gap-6"><span class="text-[10px] font-bold text-slate-600 uppercase tracking-widest">SwingPro AI Labs v.2.4</span><span class="text-[10px] font-bold text-slate-600 uppercase tracking-widest hidden sm:inline">300 FPS Capture Precision</span><a href="https://jigsawpuzzlehelper.com/doku.php?id=2.golfswingai" class="text-[10px] font-bold text-brand-lime uppercase tracking-widest hover:text-white transition-colors">developer home</a></div><div class="flex items-center gap-3"><div class="w-1.5 h-1.5 bg-brand-lime rounded-full animate-pulse"></div><span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">System Ready</span></div></footer></div></div>
+
+
+
+</body></html>

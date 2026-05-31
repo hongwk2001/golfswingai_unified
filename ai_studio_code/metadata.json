@@ -1,0 +1,11 @@
+{
+  "name": "SwingPro AI",
+  "description": "Professional AI golf swing analysis and personalized improvement coaching.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "AI Vision Analysis",
+    "Video Processing"
+  ]
+}

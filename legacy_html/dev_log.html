@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Log - SwingPro AI Build Journal</title>
+    <style>
+        /* ── Google Docs list/counter styles (preserved) ── */
+        @import url(https://themes.googleusercontent.com/fonts/css?kit=DFQxm4rd7fRHgM9OTejWVT5Vho6BE7M80rHXEVKqXWdbV0WvE1cEyAoIq5yYZlSc);.lst-kix_2w1fbqj24vsf-8>li{counter-increment:lst-ctn-kix_2w1fbqj24vsf-8}ol.lst-kix_2w1fbqj24vsf-7{list-style-type:none}ol.lst-kix_2w1fbqj24vsf-8{list-style-type:none}ol.lst-kix_2w1fbqj24vsf-5{list-style-type:none}ol.lst-kix_2w1fbqj24vsf-6{list-style-type:none}ol.lst-kix_2w1fbqj24vsf-3{list-style-type:none}ol.lst-kix_2w1fbqj24vsf-4{list-style-type:none}ol.lst-kix_2w1fbqj24vsf-1{list-style-type:none}ol.lst-kix_2w1fbqj24vsf-2{list-style-type:none}.lst-kix_2w1fbqj24vsf-8>li:before{content:"" counter(lst-ctn-kix_2w1fbqj24vsf-8,lower-roman) ". "}ul.lst-kix_szxn3tvowdh7-1{list-style-type:none}ul.lst-kix_szxn3tvowdh7-0{list-style-type:none}.lst-kix_2w1fbqj24vsf-7>li:before{content:"" counter(lst-ctn-kix_2w1fbqj24vsf-7,lower-latin) ". "}ul.lst-kix_szxn3tvowdh7-3{list-style-type:none}ul.lst-kix_szxn3tvowdh7-2{list-style-type:none}ul.lst-kix_szxn3tvowdh7-5{list-style-type:none}ul.lst-kix_szxn3tvowdh7-4{list-style-type:none}.lst-kix_2w1fbqj24vsf-5>li:before{content:"" counter(lst-ctn-kix_2w1fbqj24vsf-5,lower-roman) ". "}ul.lst-kix_szxn3tvowdh7-7{list-style-type:none}ul.lst-kix_szxn3tvowdh7-6{list-style-type:none}.lst-kix_2w1fbqj24vsf-4>li:before{content:"" counter(lst-ctn-kix_2w1fbqj24vsf-4,lower-latin) ". "}.lst-kix_2w1fbqj24vsf-6>li:before{content:"" counter(lst-ctn-kix_2w1fbqj24vsf-6,decimal) ". "}ol.lst-kix_67w7jh1n7sld-4.start{counter-reset:lst-ctn-kix_67w7jh1n7sld-4 0}ul.lst-kix_szxn3tvowdh7-8{list-style-type:none}.lst-kix_hb670sad41ql-3>li:before{content:"\0025cf   "}.lst-kix_2w1fbqj24vsf-1>li:before{content:"" counter(lst-ctn-kix_2w1fbqj24vsf-1,lower-latin) ". "}.lst-kix_2w1fbqj24vsf-2>li:before{content:"" counter(lst-ctn-kix_2w1fbqj24vsf-2,lower-roman) ". "}.lst-kix_hb670sad41ql-2>li:before{content:"\0025a0   "}.lst-kix_hb670sad41ql-4>li:before{content:"\0025cb   "}.lst-kix_2w1fbqj24vsf-3>li:before{content:"" counter(lst-ctn-kix_2w1fbqj24vsf-3,decimal) ". "}.lst-kix_2w1fbqj24vsf-0>li:before{content:"" counter(lst-ctn-kix_2w1fbqj24vsf-0,decimal) ". "}.lst-kix_hb670sad41ql-7>li:before{content:"\0025cb   "}.lst-kix_hb670sad41ql-0>li:before{content:"\0025cf   "}.lst-kix_hb670sad41ql-8>li:before{content:"\0025a0   "}.lst-kix_hb670sad41ql-1>li:before{content:"\0025cb   "}ul.lst-kix_pzca7j328c0v-8{list-style-type:none}ul.lst-kix_pzca7j328c0v-7{list-style-type:none}ul.lst-kix_pzca7j328c0v-6{list-style-type:none}ul.lst-kix_pzca7j328c0v-5{list-style-type:none}.lst-kix_7hxe0yx7wyat-0>li:before{content:"\0025cf   "}ol.lst-kix_2w1fbqj24vsf-0{list-style-type:none}ul.lst-kix_pzca7j328c0v-4{list-style-type:none}ol.lst-kix_2w1fbqj24vsf-8.start{counter-reset:lst-ctn-kix_2w1fbqj24vsf-8 0}ul.lst-kix_pzca7j328c0v-3{list-style-type:none}.lst-kix_7hxe0yx7wyat-1>li:before{content:"\0025cb   "}ul.lst-kix_pzca7j328c0v-2{list-style-type:none}ul.lst-kix_pzca7j328c0v-1{list-style-type:none}ul.lst-kix_pzca7j328c0v-0{list-style-type:none}.lst-kix_hb670sad41ql-6>li:before{content:"\0025cf   "}.lst-kix_hb670sad41ql-5>li:before{content:"\0025a0   "}ol.lst-kix_qjkw20yzpw8v-0.start{counter-reset:lst-ctn-kix_qjkw20yzpw8v-0 0}.lst-kix_14tgxzmgwsh0-0>li:before{content:"\0025cf   "}.lst-kix_o0tqo3i394ck-0>li:before{content:"\0025cf   "}.lst-kix_14tgxzmgwsh0-4>li:before{content:"\0025cb   "}.lst-kix_67w7jh1n7sld-2>li{counter-increment:lst-ctn-kix_67w7jh1n7sld-2}.lst-kix_67w7jh1n7sld-5>li{counter-increment:lst-ctn-kix_67w7jh1n7sld-5}.lst-kix_o0tqo3i394ck-1>li:before{content:"\0025cb   "}.lst-kix_14tgxzmgwsh0-1>li:before{content:"\0025cb   "}.lst-kix_14tgxzmgwsh0-5>li:before{content:"\0025a0   "}.lst-kix_2w1fbqj24vsf-6>li{counter-increment:lst-ctn-kix_2w1fbqj24vsf-6}.lst-kix_o0tqo3i394ck-2>li:before{content:"\0025a0   "}.lst-kix_o0tqo3i394ck-3>li:before{content:"\0025cf   "}.lst-kix_14tgxzmgwsh0-2>li:before{content:"\0025a0   "}.lst-kix_o0tqo3i394ck-4>li:before{content:"\0025cb   "}.lst-kix_14tgxzmgwsh0-3>li:before{content:"\0025cf   "}.lst-kix_o0tqo3i394ck-6>li:before{content:"\0025cf   "}.lst-kix_o0tqo3i394ck-7>li:before{content:"\0025cb   "}.lst-kix_o0tqo3i394ck-5>li:before{content:"\0025a0   "}.lst-kix_14tgxzmgwsh0-8>li:before{content:"\0025a0   "}.lst-kix_14tgxzmgwsh0-6>li:before{content:"\0025cf   "}.lst-kix_o0tqo3i394ck-8>li:before{content:"\0025a0   "}.lst-kix_14tgxzmgwsh0-7>li:before{content:"\0025cb   "}.lst-kix_nvyua4emyahf-4>li:before{content:"\0025cb   "}.lst-kix_nvyua4emyahf-2>li:before{content:"\0025a0   "}.lst-kix_nvyua4emyahf-6>li:before{content:"\0025cf   "}.lst-kix_67w7jh1n7sld-4>li{counter-increment:lst-ctn-kix_67w7jh1n7sld-4}ul.lst-kix_4ubucvjca43q-8{list-style-type:none}.lst-kix_2w1fbqj24vsf-3>li{counter-increment:lst-ctn-kix_2w1fbqj24vsf-3}ul.lst-kix_4ubucvjca43q-1{list-style-type:none}ol.lst-kix_2w1fbqj24vsf-7.start{counter-reset:lst-ctn-kix_2w1fbqj24vsf-7 0}.lst-kix_nvyua4emyahf-0>li:before{content:"\0025cf   "}ul.lst-kix_4ubucvjca43q-0{list-style-type:none}ul.lst-kix_4ubucvjca43q-3{list-style-type:none}ul.lst-kix_4ubucvjca43q-2{list-style-type:none}ul.lst-kix_4ubucvjca43q-5{list-style-type:none}ul.lst-kix_4ubucvjca43q-4{list-style-type:none}ul.lst-kix_4ubucvjca43q-7{list-style-type:none}.lst-kix_67w7jh1n7sld-3>li{counter-increment:lst-ctn-kix_67w7jh1n7sld-3}ul.lst-kix_4ubucvjca43q-6{list-style-type:none}.lst-kix_qjkw20yzpw8v-5>li:before{content:"\0025a0   "}ol.lst-kix_67w7jh1n7sld-6.start{counter-reset:lst-ctn-kix_67w7jh1n7sld-6 0}.lst-kix_qjkw20yzpw8v-7>li:before{content:"\0025a0   "}.lst-kix_szxn3tvowdh7-1>li:before{content:"\0025cb   "}.lst-kix_67w7jh1n7sld-0>li:before{content:"" counter(lst-ctn-kix_67w7jh1n7sld-0,decimal) ". "}.lst-kix_szxn3tvowdh7-5>li:before{content:"\0025a0   "}.lst-kix_33ctcid5zwde-8>li:before{content:"\0025a0   "}ol.lst-kix_67w7jh1n7sld-3.start{counter-reset:lst-ctn-kix_67w7jh1n7sld-3 0}.lst-kix_szxn3tvowdh7-3>li:before{content:"\0025a0   "}.lst-kix_67w7jh1n7sld-2>li:before{content:"" counter(lst-ctn-kix_67w7jh1n7sld-2,lower-roman) ". "}.lst-kix_33ctcid5zwde-4>li:before{content:"\0025a0   "}.lst-kix_33ctcid5zwde-6>li:before{content:"\0025a0   "}.lst-kix_67w7jh1n7sld-4>li:before{content:"" counter(lst-ctn-kix_67w7jh1n7sld-4,lower-latin) ". "}ul.lst-kix_14tgxzmgwsh0-0{list-style-type:none}.lst-kix_2w1fbqj24vsf-5>li{counter-increment:lst-ctn-kix_2w1fbqj24vsf-5}ul.lst-kix_14tgxzmgwsh0-2{list-style-type:none}.lst-kix_33ctcid5zwde-0>li:before{content:"\0025cf   "}.lst-kix_33ctcid5zwde-2>li:before{content:"\0025a0   "}ul.lst-kix_14tgxzmgwsh0-1{list-style-type:none}ol.lst-kix_67w7jh1n7sld-5.start{counter-reset:lst-ctn-kix_67w7jh1n7sld-5 0}.lst-kix_7hxe0yx7wyat-7>li:before{content:"\0025cb   "}.lst-kix_4ubucvjca43q-0>li:before{content:"\0025cf   "}ul.lst-kix_14tgxzmgwsh0-8{list-style-type:none}ul.lst-kix_14tgxzmgwsh0-7{list-style-type:none}.lst-kix_7hxe0yx7wyat-3>li:before{content:"\0025cf   "}.lst-kix_4ubucvjca43q-2>li:before{content:"\0025a0   "}ul.lst-kix_14tgxzmgwsh0-4{list-style-type:none}ul.lst-kix_14tgxzmgwsh0-3{list-style-type:none}ul.lst-kix_14tgxzmgwsh0-6{list-style-type:none}ul.lst-kix_14tgxzmgwsh0-5{list-style-type:none}.lst-kix_4ubucvjca43q-4>li:before{content:"\0025a0   "}.lst-kix_2w1fbqj24vsf-4>li{counter-increment:lst-ctn-kix_2w1fbqj24vsf-4}.lst-kix_7hxe0yx7wyat-5>li:before{content:"\0025a0   "}.lst-kix_4ubucvjca43q-6>li:before{content:"\0025a0   "}ul.lst-kix_o0tqo3i394ck-2{list-style-type:none}ul.lst-kix_o0tqo3i394ck-3{list-style-type:none}ul.lst-kix_o0tqo3i394ck-4{list-style-type:none}ul.lst-kix_o0tqo3i394ck-5{list-style-type:none}ul.lst-kix_o0tqo3i394ck-6{list-style-type:none}ul.lst-kix_o0tqo3i394ck-7{list-style-type:none}ul.lst-kix_o0tqo3i394ck-8{list-style-type:none}.lst-kix_qjkw20yzpw8v-3>li:before{content:"\0025a0   "}.lst-kix_4ubucvjca43q-8>li:before{content:"\0025a0   "}ol.lst-kix_qjkw20yzpw8v-0{list-style-type:none}.lst-kix_qjkw20yzpw8v-1>li:before{content:"\0025cb   "}.lst-kix_pzca7j328c0v-6>li:before{content:"\0025cf   "}ul.lst-kix_o0tqo3i394ck-0{list-style-type:none}ul.lst-kix_o0tqo3i394ck-1{list-style-type:none}.lst-kix_pzca7j328c0v-8>li:before{content:"\0025a0   "}ol.lst-kix_67w7jh1n7sld-7.start{counter-reset:lst-ctn-kix_67w7jh1n7sld-7 0}.lst-kix_pzca7j328c0v-4>li:before{content:"\0025cb   "}.lst-kix_pzca7j328c0v-3>li:before{content:"\0025cf   "}.lst-kix_6dp6ay9hhmxu-7>li:before{content:"\0025a0   "}.lst-kix_6dp6ay9hhmxu-6>li:before{content:"\0025a0   "}.lst-kix_6dp6ay9hhmxu-8>li:before{content:"\0025a0   "}.lst-kix_pzca7j328c0v-0>li:before{content:"\0025cf   "}.lst-kix_pzca7j328c0v-2>li:before{content:"\0025a0   "}.lst-kix_2w1fbqj24vsf-7>li{counter-increment:lst-ctn-kix_2w1fbqj24vsf-7}.lst-kix_pzca7j328c0v-1>li:before{content:"\0025cb   "}ul.lst-kix_hb670sad41ql-5{list-style-type:none}ul.lst-kix_hb670sad41ql-4{list-style-type:none}ul.lst-kix_hb670sad41ql-7{list-style-type:none}ul.lst-kix_hb670sad41ql-6{list-style-type:none}ul.lst-kix_hb670sad41ql-1{list-style-type:none}ul.lst-kix_hb670sad41ql-0{list-style-type:none}ul.lst-kix_hb670sad41ql-3{list-style-type:none}ul.lst-kix_hb670sad41ql-2{list-style-type:none}.lst-kix_6dp6ay9hhmxu-0>li:before{content:"\0025cf   "}ul.lst-kix_hb670sad41ql-8{list-style-type:none}.lst-kix_6dp6ay9hhmxu-3>li:before{content:"\0025a0   "}.lst-kix_6dp6ay9hhmxu-4>li:before{content:"\0025a0   "}.lst-kix_6dp6ay9hhmxu-5>li:before{content:"\0025a0   "}ol.lst-kix_2w1fbqj24vsf-5.start{counter-reset:lst-ctn-kix_2w1fbqj24vsf-5 0}.lst-kix_6dp6ay9hhmxu-2>li:before{content:"\0025a0   "}.lst-kix_6dp6ay9hhmxu-1>li:before{content:"\0025cb   "}.lst-kix_67w7jh1n7sld-7>li:before{content:"" counter(lst-ctn-kix_67w7jh1n7sld-7,lower-latin) ". "}ol.lst-kix_2w1fbqj24vsf-6.start{counter-reset:lst-ctn-kix_2w1fbqj24vsf-6 0}ul.lst-kix_33ctcid5zwde-0{list-style-type:none}ul.lst-kix_33ctcid5zwde-1{list-style-type:none}ul.lst-kix_33ctcid5zwde-2{list-style-type:none}.lst-kix_67w7jh1n7sld-6>li:before{content:"" counter(lst-ctn-kix_67w7jh1n7sld-6,decimal) ". "}ul.lst-kix_33ctcid5zwde-3{list-style-type:none}.lst-kix_szxn3tvowdh7-8>li:before{content:"\0025a0   "}ul.lst-kix_33ctcid5zwde-4{list-style-type:none}ul.lst-kix_33ctcid5zwde-5{list-style-type:none}.lst-kix_szxn3tvowdh7-7>li:before{content:"\0025a0   "}ul.lst-kix_33ctcid5zwde-6{list-style-type:none}ul.lst-kix_33ctcid5zwde-7{list-style-type:none}ul.lst-kix_33ctcid5zwde-8{list-style-type:none}.lst-kix_67w7jh1n7sld-8>li:before{content:"" counter(lst-ctn-kix_67w7jh1n7sld-8,lower-roman) ". "}ul.lst-kix_6dp6ay9hhmxu-8{list-style-type:none}.lst-kix_2w1fbqj24vsf-0>li{counter-increment:lst-ctn-kix_2w1fbqj24vsf-0}ul.lst-kix_6dp6ay9hhmxu-5{list-style-type:none}ul.lst-kix_6dp6ay9hhmxu-4{list-style-type:none}ol.lst-kix_67w7jh1n7sld-1.start{counter-reset:lst-ctn-kix_67w7jh1n7sld-1 0}ul.lst-kix_6dp6ay9hhmxu-7{list-style-type:none}ul.lst-kix_6dp6ay9hhmxu-6{list-style-type:none}.lst-kix_67w7jh1n7sld-8>li{counter-increment:lst-ctn-kix_67w7jh1n7sld-8}ol.lst-kix_2w1fbqj24vsf-0.start{counter-reset:lst-ctn-kix_2w1fbqj24vsf-0 0}ul.lst-kix_6dp6ay9hhmxu-1{list-style-type:none}.lst-kix_qjkw20yzpw8v-0>li{counter-increment:lst-ctn-kix_qjkw20yzpw8v-0}ul.lst-kix_6dp6ay9hhmxu-0{list-style-type:none}ul.lst-kix_6dp6ay9hhmxu-3{list-style-type:none}ul.lst-kix_6dp6ay9hhmxu-2{list-style-type:none}ol.lst-kix_67w7jh1n7sld-2.start{counter-reset:lst-ctn-kix_67w7jh1n7sld-2 0}ol.lst-kix_67w7jh1n7sld-8.start{counter-reset:lst-ctn-kix_67w7jh1n7sld-8 0}.lst-kix_nvyua4emyahf-8>li:before{content:"\0025a0   "}.lst-kix_nvyua4emyahf-7>li:before{content:"\0025cb   "}.lst-kix_2w1fbqj24vsf-2>li{counter-increment:lst-ctn-kix_2w1fbqj24vsf-2}ul.lst-kix_qjkw20yzpw8v-8{list-style-type:none}.lst-kix_nvyua4emyahf-5>li:before{content:"\0025a0   "}ol.lst-kix_2w1fbqj24vsf-4.start{counter-reset:lst-ctn-kix_2w1fbqj24vsf-4 0}ol.lst-kix_67w7jh1n7sld-1{list-style-type:none}ol.lst-kix_2w1fbqj24vsf-1.start{counter-reset:lst-ctn-kix_2w1fbqj24vsf-1 0}ol.lst-kix_67w7jh1n7sld-2{list-style-type:none}ol.lst-kix_67w7jh1n7sld-0{list-style-type:none}ol.lst-kix_67w7jh1n7sld-5{list-style-type:none}.lst-kix_nvyua4emyahf-3>li:before{content:"\0025cf   "}ol.lst-kix_67w7jh1n7sld-6{list-style-type:none}ol.lst-kix_67w7jh1n7sld-3{list-style-type:none}ol.lst-kix_67w7jh1n7sld-4{list-style-type:none}ol.lst-kix_67w7jh1n7sld-7{list-style-type:none}ol.lst-kix_67w7jh1n7sld-8{list-style-type:none}.lst-kix_nvyua4emyahf-1>li:before{content:"\0025cb   "}ul.lst-kix_qjkw20yzpw8v-1{list-style-type:none}ul.lst-kix_qjkw20yzpw8v-2{list-style-type:none}ul.lst-kix_qjkw20yzpw8v-3{list-style-type:none}.lst-kix_qjkw20yzpw8v-6>li:before{content:"\0025a0   "}ul.lst-kix_qjkw20yzpw8v-4{list-style-type:none}ul.lst-kix_qjkw20yzpw8v-5{list-style-type:none}ul.lst-kix_qjkw20yzpw8v-6{list-style-type:none}ul.lst-kix_qjkw20yzpw8v-7{list-style-type:none}ul.lst-kix_nvyua4emyahf-5{list-style-type:none}ul.lst-kix_nvyua4emyahf-4{list-style-type:none}ul.lst-kix_nvyua4emyahf-7{list-style-type:none}ul.lst-kix_nvyua4emyahf-6{list-style-type:none}ul.lst-kix_nvyua4emyahf-8{list-style-type:none}ul.lst-kix_7hxe0yx7wyat-8{list-style-type:none}.lst-kix_szxn3tvowdh7-0>li:before{content:"\0025cf   "}ul.lst-kix_7hxe0yx7wyat-6{list-style-type:none}.lst-kix_qjkw20yzpw8v-8>li:before{content:"\0025a0   "}ul.lst-kix_7hxe0yx7wyat-7{list-style-type:none}ul.lst-kix_nvyua4emyahf-1{list-style-type:none}ul.lst-kix_nvyua4emyahf-0{list-style-type:none}ul.lst-kix_nvyua4emyahf-3{list-style-type:none}ul.lst-kix_nvyua4emyahf-2{list-style-type:none}.lst-kix_szxn3tvowdh7-4>li:before{content:"\0025a0   "}.lst-kix_67w7jh1n7sld-1>li:before{content:"" counter(lst-ctn-kix_67w7jh1n7sld-1,lower-latin) ". "}.lst-kix_szxn3tvowdh7-6>li:before{content:"\0025a0   "}.lst-kix_szxn3tvowdh7-2>li:before{content:"\0025a0   "}.lst-kix_33ctcid5zwde-7>li:before{content:"\0025a0   "}.lst-kix_67w7jh1n7sld-3>li:before{content:"" counter(lst-ctn-kix_67w7jh1n7sld-3,decimal) ". "}.lst-kix_67w7jh1n7sld-5>li:before{content:"" counter(lst-ctn-kix_67w7jh1n7sld-5,lower-roman) ". "}.lst-kix_33ctcid5zwde-5>li:before{content:"\0025a0   "}ol.lst-kix_67w7jh1n7sld-0.start{counter-reset:lst-ctn-kix_67w7jh1n7sld-0 0}.lst-kix_67w7jh1n7sld-1>li{counter-increment:lst-ctn-kix_67w7jh1n7sld-1}.lst-kix_33ctcid5zwde-3>li:before{content:"\0025a0   "}.lst-kix_7hxe0yx7wyat-4>li:before{content:"\0025cb   "}.lst-kix_7hxe0yx7wyat-8>li:before{content:"\0025a0   "}.lst-kix_67w7jh1n7sld-7>li{counter-increment:lst-ctn-kix_67w7jh1n7sld-7}.lst-kix_7hxe0yx7wyat-2>li:before{content:"\0025a0   "}.lst-kix_4ubucvjca43q-1>li:before{content:"\0025cb   "}.lst-kix_33ctcid5zwde-1>li:before{content:"\0025cb   "}.lst-kix_67w7jh1n7sld-0>li{counter-increment:lst-ctn-kix_67w7jh1n7sld-0}ul.lst-kix_7hxe0yx7wyat-0{list-style-type:none}ol.lst-kix_2w1fbqj24vsf-2.start{counter-reset:lst-ctn-kix_2w1fbqj24vsf-2 0}ul.lst-kix_7hxe0yx7wyat-1{list-style-type:none}ul.lst-kix_7hxe0yx7wyat-4{list-style-type:none}.lst-kix_67w7jh1n7sld-6>li{counter-increment:lst-ctn-kix_67w7jh1n7sld-6}ul.lst-kix_7hxe0yx7wyat-5{list-style-type:none}.lst-kix_4ubucvjca43q-3>li:before{content:"\0025a0   "}.lst-kix_4ubucvjca43q-7>li:before{content:"\0025a0   "}ul.lst-kix_7hxe0yx7wyat-2{list-style-type:none}ul.lst-kix_7hxe0yx7wyat-3{list-style-type:none}.lst-kix_4ubucvjca43q-5>li:before{content:"\0025a0   "}.lst-kix_7hxe0yx7wyat-6>li:before{content:"\0025cf   "}.lst-kix_qjkw20yzpw8v-2>li:before{content:"\0025a0   "}.lst-kix_qjkw20yzpw8v-4>li:before{content:"\0025a0   "}.lst-kix_qjkw20yzpw8v-0>li:before{content:"" counter(lst-ctn-kix_qjkw20yzpw8v-0,decimal) ". "}li.li-bullet-0:before{margin-left:-18pt;white-space:nowrap;display:inline-block;min-width:18pt}.lst-kix_2w1fbqj24vsf-1>li{counter-increment:lst-ctn-kix_2w1fbqj24vsf-1}.lst-kix_pzca7j328c0v-5>li:before{content:"\0025a0   "}ol.lst-kix_2w1fbqj24vsf-3.start{counter-reset:lst-ctn-kix_2w1fbqj24vsf-3 0}.lst-kix_pzca7j328c0v-7>li:before{content:"\0025cb   "}ol{margin:0;padding:0}table td,table th{padding:0}.c0{border-right-style:solid;padding-top:0pt;border-top-width:0pt;border-right-width:0pt;padding-left:0pt;padding-bottom:0pt;line-height:1.15;border-left-width:0pt;border-top-style:solid;border-left-style:solid;border-bottom-width:0pt;border-bottom-style:solid;orphans:2;widows:2;text-align:left;padding-right:0pt}.c1{color:#1f1f1f;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:10.5pt;font-family:"Arial";font-style:normal}.c5{color:#000000;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:20pt;font-family:"Arial";font-style:normal}.c6{color:#1f1f1f;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:11pt;font-family:"Google Sans";font-style:normal}.c7{color:#1f1f1f;font-weight:700;text-decoration:none;vertical-align:baseline;font-size:13pt;font-family:"Arial";font-style:normal}.c13{color:#000000;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:11pt;font-family:"Arial";font-style:normal}.c8{padding-top:0pt;padding-bottom:0pt;line-height:1.15;orphans:2;widows:2;text-align:left;height:11pt}.c9{color:#333333;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:10.5pt;font-family:"Arial";font-style:normal}.c11{color:#000000;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:16pt;font-family:"Arial";font-style:normal}.c16{padding-top:18pt;padding-bottom:6pt;line-height:1.15;orphans:2;widows:2;text-align:left}.c19{padding-top:0pt;padding-bottom:0pt;line-height:1.15;orphans:2;widows:2;text-align:left}.c17{margin-left:28.5pt;padding-top:0pt;padding-bottom:6pt;line-height:1.149999976158142;padding-left:0pt;text-align:left}.c29{text-decoration-skip-ink:none;font-size:10.5pt;-webkit-text-decoration-skip:none;color:#1155cc;text-decoration:underline}.c34{text-decoration:none;vertical-align:baseline;font-size:11pt;font-style:normal}.c27{padding-top:0pt;padding-bottom:6pt;line-height:1.149999976158142;text-align:left}.c12{padding-top:0pt;padding-bottom:7.5pt;line-height:1.149999976158142;text-align:left}.c22{padding-top:12pt;padding-bottom:6pt;line-height:1.149999976158142;text-align:left}.c24{text-decoration:none;vertical-align:baseline;font-size:18pt;font-style:normal}.c18{text-decoration:none;vertical-align:baseline;font-family:"Arial";font-style:normal}.c31{text-decoration:none;vertical-align:baseline;font-size:14pt;font-style:normal}.c23{padding-top:6pt;padding-bottom:6pt;line-height:1.149999976158142;text-align:left}.c21{padding-top:12pt;padding-bottom:7.5pt;line-height:1.149999976158142;text-align:left}.c10{color:#1f1f1f;font-size:10.5pt;font-style:italic}.c33{color:#434343;font-weight:400;font-size:14pt}.c32{background-color:#ffffff;max-width:468pt;padding:72pt 72pt 72pt 72pt}.c14{color:#1f1f1f;font-size:10.5pt;font-weight:700}.c3{color:#1f1f1f;font-weight:700;font-family:"Google Sans"}.c2{padding:0;margin:0}.c20{color:#1f1f1f;font-size:10.5pt}.c25{margin-left:28.5pt;padding-left:0pt}.c28{color:#333333;font-size:10.5pt}.c30{color:inherit;text-decoration:inherit}.c4{margin-left:36pt}.c26{height:11pt}.c15{page-break-after:avoid}.title{padding-top:0pt;color:#000000;font-size:26pt;padding-bottom:3pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}.subtitle{padding-top:0pt;color:#666666;font-size:15pt;padding-bottom:16pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}li{color:#000000;font-size:11pt;font-family:"Arial"}p{margin:0;color:#000000;font-size:11pt;font-family:"Arial"}h1{padding-top:20pt;color:#000000;font-size:20pt;padding-bottom:6pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h2{padding-top:18pt;color:#000000;font-size:16pt;padding-bottom:6pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h3{padding-top:16pt;color:#434343;font-size:14pt;padding-bottom:4pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h4{padding-top:14pt;color:#666666;font-size:12pt;padding-bottom:4pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h5{padding-top:12pt;color:#666666;font-size:11pt;padding-bottom:4pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h6{padding-top:12pt;color:#666666;font-size:11pt;padding-bottom:4pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;font-style:italic;orphans:2;widows:2;text-align:left}
+
+        /* ── SwingPro AI Dark Theme ── */
+        :root {
+            --color-bg-main: #0a0a0b;
+            --color-bg-sidebar: #0e0e0f;
+            --color-bg-card: #18181b;
+            --color-bg-header: #111112;
+            --color-brand-lime: #c1ff72;
+            --color-slate-200: #e2e8f0;
+            --color-slate-400: #94a3b8;
+            --color-slate-500: #64748b;
+            --color-white: #ffffff;
+            --color-black: #000000;
+        }
+
+        * { box-sizing: border-box; }
+
+        body, .doc-content {
+            background-color: var(--color-bg-main) !important;
+            color: var(--color-slate-200) !important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            min-height: 100vh;
+        }
+
+        /* ── Header ── */
+        .site-header {
+            background-color: var(--color-bg-header);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        .logo-circle {
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--color-brand-lime);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(193,255,114,0.2);
+            flex-shrink: 0;
+        }
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            font-style: italic;
+            color: var(--color-white);
+            letter-spacing: 0.02em;
+        }
+        .logo-text .brand { color: var(--color-brand-lime); }
+        .header-badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--color-brand-lime);
+            background: rgba(193,255,114,0.08);
+            border: 1px solid rgba(193,255,114,0.2);
+            border-radius: 999px;
+            padding: 0.3rem 0.8rem;
+        }
+
+        /* ── Page title banner ── */
+        .page-banner {
+            background: linear-gradient(135deg, #111112 0%, #18181b 100%);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        .page-banner h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--color-white);
+            margin: 0 0 0.5rem;
+        }
+        .page-banner p {
+            color: var(--color-slate-400);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* ── Content wrapper ── */
+        .content-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 4rem;
+        }
+
+        /* ── Override Google Docs heading/paragraph classes ── */
+        h1, h2, h3, h4, h5, h6,
+        .c5, .c11, .c18, .c24, .c3 {
+            color: var(--color-white) !important;
+            font-family: 'Inter', sans-serif !important;
+        }
+
+        /* Day headings (h1) */
+        h1.c15 {
+            font-size: 1.6rem !important;
+            font-weight: 800 !important;
+            color: var(--color-brand-lime) !important;
+            border-bottom: 1px solid rgba(193,255,114,0.15);
+            padding-bottom: 0.6rem;
+            margin: 2.5rem 0 1rem !important;
+        }
+
+        /* Sub-headings (h2) */
+        h2 {
+            font-size: 1.15rem !important;
+            font-weight: 700 !important;
+            color: var(--color-slate-200) !important;
+            margin: 1.75rem 0 0.6rem !important;
+        }
+
+        /* h3 */
+        h3 {
+            font-size: 1rem !important;
+            font-weight: 600 !important;
+            color: var(--color-slate-400) !important;
+            margin: 1.25rem 0 0.5rem !important;
+        }
+
+        /* Body paragraphs */
+        p, li, span {
+            color: var(--color-slate-200) !important;
+            font-family: 'Inter', sans-serif !important;
+            line-height: 1.75 !important;
+        }
+
+        /* Muted/empty paragraphs */
+        p.c8, p.c26 {
+            margin: 0.25rem 0 !important;
+        }
+
+        /* Indented paragraphs (c19) */
+        p.c19 {
+            padding-left: 1.25rem;
+            border-left: 2px solid rgba(193,255,114,0.2);
+            margin: 0.75rem 0 !important;
+        }
+
+        /* Links */
+        a, a span {
+            color: var(--color-brand-lime) !important;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        a:hover { opacity: 0.8; }
+
+        /* Images */
+        img {
+            max-width: 100%;
+            height: auto !important;
+            border-radius: 0.6rem;
+            border: 1px solid rgba(255,255,255,0.08);
+            display: block;
+            margin: 1rem auto;
+        }
+
+        /* Inline image wrappers from Google Docs */
+        span[style*="display: inline-block"] {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+            overflow: visible !important;
+        }
+
+        /* Lists */
+        ul, ol {
+            padding-left: 1.5rem;
+            margin: 0.75rem 0;
+        }
+        li {
+            margin-bottom: 0.35rem;
+        }
+
+        /* Bold spans */
+        strong, b {
+            color: var(--color-white) !important;
+            font-weight: 700;
+        }
+
+        /* ── Footer ── */
+        .site-footer {
+            background-color: var(--color-bg-sidebar);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 1.75rem 2rem;
+            text-align: center;
+        }
+        .footer-text {
+            color: var(--color-slate-500);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-family: 'Inter', sans-serif;
+        }
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+        .status-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            background-color: var(--color-brand-lime);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        .status-text {
+            color: var(--color-slate-400);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-family: 'Inter', sans-serif;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @media (max-width: 640px) {
+            .page-banner h1 { font-size: 1.4rem; }
+            .content-wrapper { padding: 1.5rem 1rem 3rem; }
+            .site-header { flex-direction: column; gap: 0.75rem; text-align: center; }
+        }
+
+        .nav-bar {
+            background-color: var(--color-bg-sidebar);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--color-slate-400);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-brand-lime);
+        }
+
+        .nav-link.external {
+            background-color: var(--color-brand-lime);
+            color: var(--color-black);
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            font-weight: bold;
+        }
+
+        .nav-link.external:hover {
+            background-color: rgba(193, 255, 114, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <div class="logo-circle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="6"></circle>
+                    <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+            </div>
+            <span class="logo-text">SWING<span class="brand">AI</span></span>
+        </a>
+        <span class="header-badge">Dev Log</span>
+    </header>
+
+    <script src="nav.js"></script>
+
+    <!-- Page banner -->
+    <div class="page-banner">
+        <h1>Build Journal</h1>
+        <p>Day-by-day developer log for the SwingPro AI project</p>
+    </div>
+
+    <!-- Original Google Docs content -->
+    <div class="content-wrapper">
+        <h1 class="c0 c15" id="h.96ohxc1ujp41"><span class="c5">Day1 May 07 Thursday - &nbsp;Proof of Concept</span>
+        </h1><h3 class="c0 c15" id="h.olb2kagq7gx0"><span class="c18 c33">&nbsp;gemini screen captures</span></h3>
+        <p class="c0">
+            <span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 445.33px;">
+                <img alt="" src="images/image8.png"
+                    style="width: 624.00px; height: 445.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+                <p class="c0"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 425.33px;"><img
+                            alt="" src="images/image14.png"
+                            style="width: 624.00px; height: 425.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c12"><span class="c6">Yes, I can see the video and the image! Thank you for sharing those. Even without a
+                        ball, your motion gives me a great look at your mechanics.</span></p>
+                <p class="c12"><span class="c6">Here is an analysis of your swing based on the &quot;Down the Line&quot; video you
+                        provided:</span></p>
+                <h2 class="c27"><span class="c24 c3">Swing Observations</span></h2>
+                <ul class="c2 lst-kix_4ubucvjca43q-0 start">
+                    <li class="c17 li-bullet-0"><span class="c3">Setup and Posture:</span><span class="c6">&nbsp;You have a solid,
+                            athletic stance. Your spine angle is consistent, and you aren&#39;t &quot;hunched&quot; over the dining
+                            table, which is a good sign for your back health and swing consistency.</span></li>
+                    <li class="c23 c25 li-bullet-0"><span class="c3">Backswing Path:</span><span class="c6">&nbsp;Your takeaway is very
+                            clean. You keep the clubhead outside your hands early on, which is exactly what you want to avoid a
+                            &quot;stuck&quot; position.</span></li>
+                    <li class="c23 c25 li-bullet-0"><span class="c3">The &quot;Top&quot; of the Swing:</span><span class="c6">&nbsp;You
+                            have a very high hand position at the top. This can create a lot of leverage and speed, but it also requires
+                            very precise timing to get the club back down to the ball.</span></li>
+                    <li class="c23 c25 li-bullet-0"><span class="c3">The Transition:</span><span class="c6">&nbsp;You do a great job of
+                            starting the downswing with your lower body. I can see your hips clearing effectively, which allows your
+                            arms to drop into the &quot;slot.&quot;</span></li>
+                </ul>
+                <hr>
+                <h2 class="c23"><span class="c3 c24">Key Suggestions</span></h2>
+                <h3 class="c27"><span class="c31 c3">1. Shorten the Backswing</span></h3>
+                <p class="c12"><span class="c6">In the video, the club travels quite a bit past &quot;parallel&quot; at the top. While
+                        this feels like it adds power, it often leads to a slight loss of control over the clubface.</span></p>
+                <ul class="c2 lst-kix_33ctcid5zwde-0 start">
+                    <li class="c17 li-bullet-0"><span class="c3">The Fix:</span><span class="c6">&nbsp;Try a &quot;Three-Quarter&quot;
+                            feel. It will likely feel like a half-swing to you, but on camera, it will probably be perfectly parallel.
+                            This will help your timing stay synced.</span></li>
+                </ul>
+                <h3 class="c22"><span class="c31 c3">2. Watch the &quot;Over the Top&quot; Tendency</span></h3>
+                <p class="c12"><span class="c6">In the downswing, the club shaft gets a little steep (pointing more toward your toes
+                        than the ball line). This often leads to a &quot;slice&quot; or a &quot;pull&quot; to the left.</span></p>
+                <ul class="c2 lst-kix_6dp6ay9hhmxu-0 start">
+                    <li class="c17 li-bullet-0"><span class="c3">The Drill:</span><span class="c6">&nbsp;Imagine there is a wall right
+                            behind your heels. On the downswing, try to feel like the clubhead stays closer to that &quot;wall&quot; for
+                            a fraction of a second longer. This will help you swing more from the &quot;inside-out.&quot;</span></li>
+                </ul>
+                <h3 class="c22"><span class="c3 c31">3. Extension through Impact</span></h3>
+                <p class="c12"><span class="c6">In your &quot;Face On&quot; image, it looks like your lead arm might be
+                        &quot;chicken-winging&quot; slightly (bending at the elbow) immediately after impact.</span></p>
+                <ul class="c2 lst-kix_szxn3tvowdh7-0 start">
+                    <li class="c17 li-bullet-0"><span class="c3">The Fix:</span><span class="c6">&nbsp;Focus on full extension. Imagine
+                            you are trying to point the clubhead at the target for as long as possible after you hit the ball.</span>
+                    </li>
+                </ul>
+                <hr>
+                <h2 class="c23"><span class="c24 c3">Recommended Drill: The &quot;Split Hands&quot; Drill</span></h2>
+                <p class="c12"><span class="c6">To help with that extension and path:</span></p>
+                <ol class="c2 lst-kix_qjkw20yzpw8v-0 start" start="1">
+                    <li class="c17 li-bullet-0"><span class="c6">Grip the club normally with your lead hand.</span></li>
+                    <li class="c23 c25 li-bullet-0"><span class="c6">Move your trail hand down so it&rsquo;s touching the metal of the
+                            shaft (about 3 inches below the grip).</span></li>
+                    <li class="c23 c25 li-bullet-0"><span class="c6">Take slow, small practice swings.</span></li>
+                </ol>
+                <p class="c21"><span class="c6">This forces your arms to stay extended and prevents the &quot;over the top&quot;
+                        move.</span></p>
+                <p class="c12"><span class="c3 c34">What is your typical &quot;miss&quot; when you are out on the course&mdash;is it
+                        usually a slice to the right or a pull to the left?</span></p>
+                <p class="c0"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 398.67px;"><img
+                            alt="" src="images/image5.png"
+                            style="width: 624.00px; height: 398.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c0"><span class="c1">That&rsquo;s a great angle for Sangsoon! This &quot;Face On&quot; view at the driving
+                        range gives a really clear picture of his weight transfer and mechanics. He has a very powerful, athletic base,
+                        but there are two or three specific areas that could help him find more consistency and distance.</span></p>
+                <p class="c0"><span class="c1">Here is an analysis of Sangsoon&#39;s swing:</span></p>
+                <h3 class="c0" id="h.4uo3zguaagvb"><span class="c7">1. The &quot;Reverse Pivot&quot; Check</span></h3>
+                <p class="c0"><span class="c20">At the top of his backswing, it looks like his upper body is leaning slightly toward the
+                        target rather than loading over his trail (right) leg. This is often called a </span><span class="c14">reverse
+                        pivot</span><span class="c1">.</span></p>
+                <ul class="c2 lst-kix_7hxe0yx7wyat-0 start">
+                    <li class="c0 c4 li-bullet-0"><span class="c14">The Result:</span><span class="c1">&nbsp;This forces the golfer to
+                            &quot;fall back&quot; during the downswing to find the ball, which leads to thin shots or losing
+                            power.</span></li>
+                    <li class="c0 c4 li-bullet-0"><span class="c14">The Suggestion:</span><span class="c1">&nbsp;He should feel like his
+                            left shoulder moves over his right knee during the backswing. Imagine &quot;loading&quot; into that right
+                            hip so he can explode forward toward the target.</span></li>
+                </ul>
+                <h3 class="c0" id="h.n4gg4s2neykr"><span class="c7">2. Lead Arm and Width</span></h3>
+                <p class="c0"><span class="c1">Sangsoon has a very strong pull with his arms, but his lead (left) arm collapses/bends
+                        quite a bit at the top of the swing.</span></p>
+                <ul class="c2 lst-kix_hb670sad41ql-0 start">
+                    <li class="c0 c4 li-bullet-0"><span class="c14">The Result:</span><span class="c1">&nbsp;When the arm bends, the
+                            &quot;arc&quot; of the swing gets smaller, which reduces clubhead speed.</span></li>
+                    <li class="c0 c4 li-bullet-0"><span class="c14">The Suggestion:</span><span class="c1">&nbsp;He should try to keep
+                            that lead arm as straight as comfortably possible. He doesn&#39;t need to be stiff, but keeping
+                            &quot;width&quot; between his hands and his chest will create a much larger circle and more natural
+                            speed.</span></li>
+                </ul>
+                <h3 class="c0" id="h.mumbx8cravni"><span class="c7">3. The Release (Impact)</span></h3>
+                <p class="c0"><span class="c1">In the follow-through, he has a bit of a &quot;scoop&quot; motion where the clubhead
+                        passes his hands before impact.</span></p>
+                <ul class="c2 lst-kix_o0tqo3i394ck-0 start">
+                    <li class="c0 c4 li-bullet-0"><span class="c14">The Fix:</span><span class="c20">&nbsp;He can practice the
+                        </span><span class="c14">&quot;Impact Bag&quot; feel.</span><span class="c1">&nbsp;He should imagine hitting
+                            through the ball with his hands leading the way. A great drill for this is to take half-swings where he
+                            focuses on keeping his lead wrist flat and pointing toward the target at impact.</span></li>
+                </ul>
+                <hr>
+                <p class="c0 c26"><span class="c1"></span></p>
+                <h3 class="c0" id="h.x1nhgjr4dhrt"><span class="c7">A Drill for Sangsoon: The &quot;Step Drill&quot;</span></h3>
+                <p class="c0"><span class="c1">To help him with that weight transfer and stop the reverse pivot:</span></p>
+                <ol class="c2 lst-kix_67w7jh1n7sld-0 start" start="1">
+                    <li class="c0 c4 li-bullet-0"><span class="c1">Start with feet close together.</span></li>
+                    <li class="c0 c4 li-bullet-0"><span class="c1">As he begins his backswing, take a small step toward the target with
+                            his lead foot.</span></li>
+                    <li class="c0 c4 li-bullet-0"><span class="c1">This forces the body to move in the correct sequence&mdash;loading
+                            back and then shifting forward.</span></li>
+                </ol>
+                <p class="c0"><span class="c18 c14">Does Sangsoon struggle with hitting the ball too high or losing distance compared to
+                        what you&rsquo;d expect from his swing speed?</span></p>
+                <p class="c0"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 432.00px;"><img
+                            alt="" src="images/image17.png"
+                            style="width: 624.00px; height: 432.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c0"><span class="c1">Sungho has a very controlled, smooth tempo! This &quot;Face On&quot; view is great for
+                        seeing how his body moves throughout the swing. He has a lot of good foundational pieces, especially his balance
+                        at the finish.</span></p>
+                <p class="c0"><span class="c1">Here is an analysis for Sungho:</span></p>
+                <h3 class="c0" id="h.sk9mtj9o2uzp"><span class="c7">1. Head Movement and &quot;Sway&quot;</span></h3>
+                <p class="c0"><span class="c1">During the backswing, Sungho&rsquo;s head and upper body shift quite a bit to the right
+                        (away from the target).</span></p>
+                <ul class="c2 lst-kix_nvyua4emyahf-0 start">
+                    <li class="c0 c4 li-bullet-0"><span class="c14">The Result:</span><span class="c1">&nbsp;When the body sways too far
+                            back, it becomes a race to get back to the center before impact. This often leads to &quot;fat&quot; shots
+                            (hitting the ground before the ball) or &quot;thin&quot; shots if he doesn&#39;t make it back in
+                            time.</span></li>
+                    <li class="c0 c4 li-bullet-0"><span class="c14">The Suggestion:</span><span class="c20">&nbsp;He should focus on
+                        </span><span class="c14">rotating around his spine</span><span class="c1">&nbsp;rather than shifting
+                            laterally.</span></li>
+                    <li class="c0 c4 li-bullet-0"><span class="c14">The Drill:</span><span class="c1">&nbsp;Have him practice swings
+                            while looking at his reflection or a shadow. He should try to keep his head inside a &quot;box&quot; during
+                            the entire backswing.</span></li>
+                </ul>
+                <h3 class="c0" id="h.nza6ywc4lnxn"><span class="c7">2. Hand Path and Casting</span></h3>
+                <p class="c0"><span class="c20">On the downswing, it looks like Sungho &quot;releases&quot; the club a little early. The
+                        angle between his lead arm and the club shaft starts to disappear before his hands reach his waist&mdash;this is
+                        often called </span><span class="c14">casting</span><span class="c1">.</span></p>
+                <ul class="c2 lst-kix_14tgxzmgwsh0-0 start">
+                    <li class="c0 c4 li-bullet-0"><span class="c14">The Result:</span><span class="c1">&nbsp;This uses up all the
+                            &quot;stored power&quot; too early, resulting in a loss of clubhead speed at the actual moment of
+                            impact.</span></li>
+                    <li class="c0 c4 li-bullet-0"><span class="c14">The Suggestion:</span><span class="c1">&nbsp;He should feel like he
+                            is &quot;pulling a rope&quot; down from the ceiling. This keeps the hands ahead of the clubhead for longer,
+                            creating more compression on the ball.</span></li>
+                </ul>
+                <h3 class="c0" id="h.buwcupmbmbyg"><span class="c7">3. Lead Foot Stability</span></h3>
+                <p class="c0"><span class="c1">Notice his lead (left) foot during the follow-through; it spins out and moves quite a
+                        bit.</span></p>
+                <ul class="c2 lst-kix_pzca7j328c0v-0 start">
+                    <li class="c0 c4 li-bullet-0"><span class="c14">The Fix:</span><span class="c20">&nbsp;While some movement is fine,
+                            a more stable lead foot helps transfer power more efficiently. He should focus on keeping the </span><span
+                            class="c14">inside</span><span class="c1">&nbsp;of that lead foot planted firmly as he rotates his
+                            hips.</span></li>
+                </ul>
+                <hr>
+                <p class="c0 c26"><span class="c1"></span></p>
+                <h3 class="c0" id="h.8gaptc9h2rrn"><span class="c7">Recommended Drill: The &quot;Impact Fix&quot;</span></h3>
+                <ol class="c2 lst-kix_2w1fbqj24vsf-0 start" start="1">
+                    <li class="c0 c4 li-bullet-0"><span class="c1">Have Sungho set up to a ball (or a spot on the floor).</span></li>
+                    <li class="c0 c4 li-bullet-0"><span class="c1">Before swinging, move his hands forward so they are over his lead
+                            thigh, and lean his weight slightly onto his lead leg.</span></li>
+                    <li class="c0 c4 li-bullet-0"><span class="c20">Start the swing from </span><span class="c10">this</span><span
+                            class="c1">&nbsp;position.</span></li>
+                </ol>
+                <p class="c0"><span class="c1">This helps him feel what a proper, compressed impact position feels like without the
+                        sway!</span></p>
+                <p class="c0"><span class="c14 c18">Between you, Sangsoon, and Sungho, who usually hits the longest drive when you guys
+                        play together?</span></p>
+                <p class="c0 c26"><span class="c9"></span></p>
+                <h1 class="c0 c15" id="h.jcvcjvs0fzbf"><span class="c5"><br>day2 5/08 build app - google ai studio came out like
+                        nothing.</span></h1>
+                <p class="c0"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 281.33px;"><img
+                            alt="" src="images/image7.png"
+                            style="width: 624.00px; height: 281.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <h1 class="c0 c15" id="h.rxxdirl3pqwo"><span>D</span><span class="c5">ay3 5/09 wrapper page - html took more time then
+                        expected.</span></h1>
+                <p class="c0"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 298.67px;"><img
+                            alt="" src="images/image13.png"
+                            style="width: 624.00px; height: 298.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c0"><span class="c9">Start Analysis goes to app that created</span></p>
+                <p class="c0"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 352.00px;"><img
+                            alt="" src="images/image10.png"
+                            style="width: 624.00px; height: 352.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c0"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 149.33px;"><img
+                            alt="" src="images/image6.png"
+                            style="width: 624.00px; height: 149.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c0"><span class="c9">Goes sample ran page</span></p>
+                <p class="c0"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 337.33px;"><img
+                            alt="" src="images/image12.png"
+                            style="width: 624.00px; height: 337.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c0"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 286.67px;"><img
+                            alt="" src="images/image3.png"
+                            style="width: 624.00px; height: 286.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c0"><span class="c9">Last build log </span></p>
+                <p class="c0"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 180.00px;"><img
+                            alt="" src="images/image1.png"
+                            style="width: 624.00px; height: 180.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c0"><span class="c9">Points to here for now, </span></p>
+                <p class="c0"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 317.33px;"><img
+                            alt="" src="images/image16.png"
+                            style="width: 624.00px; height: 317.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c0"><span class="c9">Will replace with this ( right this html ) formatted to match current theme and resides
+                        under /golfswingai/, </span></p>
+                <p class="c0"><span class="c28">So the page </span><span class="c29"><a class="c30"
+                            href="https://www.google.com/url?q=https://jigsawpuzzlehelper.com/doku.php?id%3D2.golfswingai&amp;sa=D&amp;source=editors&amp;ust=1778527284102624&amp;usg=AOvVaw11klsiAyHZyl37KU4w4hng">https://jigsawpuzzlehelper.com/doku.php?id=2.golfswingai</a></span><span
+                        class="c9">&nbsp; &nbsp;will serve developers page. </span></p>
+                <p class="c0"><span class="c9">Again &nbsp;pointed from developer log page.</span></p>
+                <p class="c0 c26"><span class="c9"></span></p>
+                <h1 class="c0 c15" id="h.lz2ez1ujmagr"><span class="c5">day4 &nbsp;May10 yet working on contents finish up
+                        contents</span></h1>
+                <p class="c0"><span class="c9">Plan - how this built pages. Install ms code for html work? Set up for took longer than
+                        expected. Actually losing time on PC fix ( space issue ) , setting up VS code FTP</span></p>
+                <h2 class="c15 c16" id="h.52k17ye8m1bg"><span class="c11">Set up PC before finish up contents</span></h2>
+                <h2 class="c16 c15" id="h.439vx92bzdku"><span class="c11">Ftp setup in VS code took more time than expected. </span>
+                </h2>
+                <p class="c8"><span class="c13"></span></p>
+                <p class="c19"><span class="c13">VS code extension offers all kind UI, there were sftp, ftp-simple most popular, they
+                        had it&rsquo;s own uniq way ot using. </span></p>
+                <p class="c19"><span class="c13">But most of time lost that figuring out password for ID used to load files to
+                        &ldquo;public_html&rdquo; path was supposed to use sftp and specific ID given by goddy and password was somehow
+                        had to reset. Now all saved to google password. </span></p>
+                <p class="c8"><span class="c13"></span></p>
+                <p class="c19"><span class="c13">Ftp connection took hour!!</span></p>
+                <p class="c19"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 350.67px;"><img
+                            alt="FTP connection setup interface showing server configuration options and file transfer status in VS Code editor environment" src="images/image11.png"
+                            style="width: 624.00px; height: 350.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c8"><span class="c13"></span></p>
+                <p class="c19"><span class="c13">These days, AI is every where </span></p>
+                <p class="c19"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 525.33px;"><img
+                            alt="AI technology showcase displaying neural networks and machine learning concepts with interconnected nodes and data visualization" src="images/image9.png"
+                            style="width: 624.00px; height: 525.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c8"><span class="c13"></span></p>
+                <p class="c19"><span class="c13">Now saved to google password </span></p>
+                <p class="c19"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 318.67px;"><img
+                            alt="Google password manager interface showing saved login credentials and password organization features" src="images/image4.png"
+                            style="width: 624.00px; height: 318.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+                <p class="c8"><span class="c13"></span></p>
+                <p class="c0"><span class="c9">Add banner advertiesement on our pages.</span></p>
+                <p class="c0"><span class="c9">Buy traffic from Google. Need to provide additional materials?</span></p>
+                <h2 class="c0 c15" id="h.424ykq4psd3l"><span>Save this page as html, let&rsquo;s see </span></h2>
+                <p class="c19"><span
+                        style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 428.00px;"><img
+                            alt="HTML document rendering preview showing page layout and content structure as saved from browser" src="images/image2.png"
+                            style="width: 624.00px; height: 428.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                            title=""></span></p>
+        <p class="c8"><span class="c13"></span></p>
+        <p class="c19"><span class="c13">Coming out beautiful</span></p><p class="c19">
+            <span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 350.67px;">
+
+                <img alt="Development environment desktop showing completed project with polished interface elements and refined visual design" src="images/image15.png" style="width: 624.00px; height: 350.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);" title=""></span></p><p class="c19"><span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 297.87px;">
+
+
+          <p class="c19"><span class="c13">Now thought it will be easy to update this dev_log.html easily with three AI agents </span></p><p class="c19"></p>
+
+            <img alt="" src="images/vs_code_Screenshot59.png" style="width: 624.00px; height: 297.87px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);" title="">
+            </span></p>
+
+ <p class="c19"><span class="c13">But did not, all took so much time. won't finish. loaded htmls to Claude web and got results </span></p><p class="c19"></p>
+
+             <img alt="" src="images/Claude_web_Screenshot.png" style="width: 624.00px; height: 297.87px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);" title="">
+            </span></p>
+      
+
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-text">SwingPro AI Labs v.2.4 &bull; Developer Log</div>
+        <div class="status-indicator">
+            <div class="status-dot"></div>
+            <span class="status-text">System Ready</span>
+        </div>
+        <div style="margin-top: 1rem;">
+            <a href="https://jigsawpuzzlehelper.com/doku.php?id=2.golfswingai" style="color: var(--color-brand-lime); text-decoration: none; font-size: 0.8rem;">developer home</a>
+        </div>
+    </footer>
+
+</body>
+</html>
