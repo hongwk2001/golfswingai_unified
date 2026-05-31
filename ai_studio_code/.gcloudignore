@@ -1,0 +1,6 @@
+# Exclude everything in .gitignore except the dist folder
+.gcloudignore
+.git
+.idea
+.vscode
+node_modules/
