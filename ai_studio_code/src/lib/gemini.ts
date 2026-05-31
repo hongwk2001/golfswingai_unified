@@ -3,7 +3,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
 
 export async function analyzeSwing(fileData: string, mimeType: string) {
-  const model = "gemini-3-flash-preview";
+  const model = "gemini-2.5-flash";
   
   const systemInstruction = `You are a professional golf coach and biomechanics expert. 
 Your goal is to provide a detailed, technical, yet encouraging analysis of a golfer's swing from an image or video.
